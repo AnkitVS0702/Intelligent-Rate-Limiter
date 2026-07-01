@@ -27,7 +27,8 @@ def compute_idf(docs: List[List[str]]) -> Dict[str, float]:
             
     idf = {}
     for w, count in df.items():
-        idf[w] = math.log(N / count)
+        # Add 1.0 smoothing so terms appearing in all docs don't get 0 weight
+        idf[w] = math.log(N / count) + 1.0
     return idf
 
 def compute_tfidf_vector(tf: Dict[str, float], idf: Dict[str, float]) -> Dict[str, float]:
